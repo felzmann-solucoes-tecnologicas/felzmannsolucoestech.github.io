@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Felzmann Soluções Tecnológicas</title>
+<style>
+  :root{
+    --red-600: #ef2b2b;
+    --red-700: #d81b1b;
+    --bg: #fafafa;
+    --card: #ffffff;
+    --text: #222;
+    --muted: #666;
+    --glass: rgba(255,255,255,0.6);
+  }
+
+  [data-theme="dark"]{
+    --bg: #0b0b0c;
+    --card: rgba(10,10,10,0.7);
+    --text: #eaeaea;
+    --muted: #bcbcbc;
+    --glass: rgba(255,255,255,0.03);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:56px 20px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg, var(--red-600) 0%, var(--red-700) 60%);
+    color:#fff;
+  }
+
+  .logo-wrap{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    animation: float 6s ease-in-out infinite;
+    z-index:2;
+  }
+
+  .logo-wrap img.logo{
+    width:140px;
+    height:auto;
+    border-radius:10px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.25);
+    transform-origin:center;
+  }
+
+  @keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+    100%{transform:translateY(0)}
+  }
+
+  .hero h1{
+    margin:0;
+    font-size:34px;
+    letter-spacing:1px;
+  }
+
+  .hero p.lead{margin:6px 0 0;color:rgba(255,255,255,0.95);font-weight:500}
+
+  .watermark{
+    position:absolute;
+    inset:0;
+    background-image:url('Logotipo.png');
+    background-repeat:no-repeat;
+    background-position:right bottom;
+    background-size:45vw;
+    opacity:0.06;
+    pointer-events:none;
+    filter: blur(1px) saturate(120%);
+    transform:rotate(-6deg);
+  }
+
+  .container{
+    max-width:1080px;
+    margin:-40px auto 48px;
+    padding:28px;
+    background:var(--card);
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(16,24,40,0.08);
+    position:relative;
+    z-index:5;
+    transition:background 300ms ease, color 300ms ease;
+    backdrop-filter: blur(6px);
+  }
+
+  h2{color:var(--red-700);margin-top:0}
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 320px;
+    gap:24px;
+  }
+
+  ul.services{
+    list-style: none;
+    padding:0;
+    margin:12px 0 0;
+  }
+
+  ul.services li{
+    padding:12px 14px;
+    border-radius:8px;
+    margin-bottom:10px;
+    background: linear-gradient(90deg, rgba(239,43,43,0.04), rgba(0,0,0,0));
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    border:1px solid rgba(0,0,0,0.04);
+  }
+
+  ul.services li b{display:block}
+
+  .card{
+    padding:18px;
+    border-radius:10px;
+    background:var(--glass);
+    border:1px solid rgba(0,0,0,0.04);
+  }
+
+  .contact a{
+    color:var(--red-700);
+    text-decoration:none;
+    font-weight:600;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 14px;
+    border-radius:10px;
+    background:linear-gradient(90deg, #fff0, rgba(255,255,255,0.08));
+    border:1px solid rgba(255,255,255,0.08);
+    cursor:pointer;
+    transition:transform .14s ease, box-shadow .14s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .muted{color:var(--muted);font-size:14px}
+
+  footer{
+    text-align:center;
+    padding:26px 20px;
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  .top-controls{
+    position:absolute;
+    top:18px;
+    right:18px;
+    display:flex;
+    gap:10px;
+    z-index:20;
+  }
+
+  .responsive{max-width:100%;height:auto}
+
+  @media (max-width:880px){
+    .grid{grid-template-columns:1fr}
+    .logo-wrap img.logo{width:120px}
+    .hero{padding:40px 18px}
+    .watermark{background-size:70vw;opacity:0.05}
+  }
+</style>
+</head>
+<body>
+
+<div class="top-controls">
+  <div title="Alternar modo escuro" id="themeToggle" class="btn" role="button" aria-pressed="false">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="currentColor"/></svg>
+    <span class="muted" style="font-size:13px">Dark</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="watermark"></div>
+
+  <div class="logo-wrap">
+    <img src="Logotipo.png" alt="Logotipo Felzmann" class="logo" />
+    <div>
+      <h1>Felzmann Soluções Tecnológicas</h1>
+      <p class="lead">Soluções completas em desenvolvimento e suporte técnico</p>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="grid">
+    <section>
+      <h2>Serviços</h2>
+      <p class="muted">Atuamos com foco em qualidade, entrega e suporte contínuo.</p>
+
+      <ul class="services">
+        <li><div><b>Desenvolvimento de sistemas</b><div class="muted">Java, C/C++ e Python</div></div></li>
+        <li><div><b>Desenvolvimento de sistemas embarcados</b><div class="muted">Arduino, ESP32 e outros microcontroladores</div></div></li>
+        <li><div><b>Criação de aplicativos Android</b><div class="muted">Apps nativos e integração com serviços backend</div></div></li>
+        <li><div><b>Análise e manutenção de sistemas existentes</b><div class="muted">Refatoração, correção e melhoria contínua</div></div></li>
+        <li><div><b>Manutenção de servidores e desktops</b><div class="muted">Windows e Linux</div></div></li>
+        <li><div><b>Automação de tarefas</b><div class="muted">Scripts, pipelines e integrações</div></div></li>
+        <li><div><b>Especificação de requisitos & arquitetura</b><div class="muted">Documentação e desenho arquitetural</div></div></li>
+        <li><div><b>Documentação de projetos</b><div class="muted">Manuais, guias e documentação técnica</div></div></li>
+        <li><div><b>Manutenção de bancos de dados</b><div class="muted">Tuning, backups e segurança</div></div></li>
+        <li><div><b>Consultoria em projetos de TI</b><div class="muted">Análise, planejamento e hands-on</div></div></li>
+        <li><div><b>Serviços de TI em geral</b><div class="muted">Suporte e soluções sob demanda</div></div></li>
+      </ul>
+    </section>
+
+    <aside class="card contact">
+      <h2>Entre em contato</h2>
+      <p class="muted">Solicite orçamento ou uma avaliação técnica sem compromisso.</p>
+
+      <p><strong>Email:</strong> <a href="mailto:contato@felzmannsolucoestech.com.br">contato@felzmannsolucoestech.com.br</a></p>
+      <p><strong>WhatsApp:</strong> <a href="https://wa.me/5511976715320" target="_blank" rel="noopener noreferrer">+55 (11) 97671-5320</a></p>
+
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+        <a class="btn" href="mailto:contato@felzmannsolucoestech.com.br">Enviar email</a>
+        <a class="btn" href="https://wa.me/5511976715320" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+
+      <hr style="margin:16px 0;border:none;border-top:1px solid rgba(0,0,0,0.06)">
+
+      <p class="muted" style="font-size:13px">Também fornecemos propostas por chamada técnica — informe seu horário preferido.</p>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  © <span id="year"></span> Felzmann Soluções Tecnológicas — Todos os direitos reservados
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const root = document.documentElement;
+  const themeToggle = document.getElementById("themeToggle");
+
+  const savedTheme = localStorage.getItem("fs_theme") 
+        || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+  function applyTheme(theme) {
+    if (theme === "dark") {
+      root.setAttribute("data-theme", "dark");
+      themeToggle.setAttribute("aria-pressed", "true");
+    } else {
+      root.removeAttribute("data-theme");
+      themeToggle.setAttribute("aria-pressed", "false");
+    }
+    localStorage.setItem("fs_theme", theme);
+  }
+
+  applyTheme(savedTheme);
+
+  themeToggle.addEventListener("click", () => {
+    const current = localStorage.getItem("fs_theme") === "dark" ? "dark" : "light";
+    const next = current === "dark" ? "light" : "dark";
+    applyTheme(next);
+  });
+
+  themeToggle.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      themeToggle.click();
+    }
+  });
+
+  (function () {
+    const wm = document.querySelector(".watermark");
+    if (!wm) return;
+    let timeout;
+    window.addEventListener("mousemove", (ev) => {
+      clearTimeout(timeout);
+      const x = (ev.clientX / window.innerWidth - 0.5) * 12;
+      const y = (ev.clientY / window.innerHeight - 0.5) * 8;
+      wm.style.transform = `rotate(-6deg) translate(${x}px, ${y}px)`;
+      timeout = setTimeout(() => {
+        wm.style.transform = "rotate(-6deg)";
+      }, 1200);
+    });
+  })();
+</script>
+
+</body>
+</html>
